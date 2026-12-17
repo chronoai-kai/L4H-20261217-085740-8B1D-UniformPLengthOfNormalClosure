@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a normal subgroup $A$ of a Sylow $p$-subgroup",
+      "id": "normal",
+      "lean_fragment": "∀ (P : Sylow p G) (A : Subgroup P), A.Normal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p$-soluble finite group $G$",
+      "id": "ambient",
+      "lean_fragment": "[Finite G], (∃ n, pLengthAtMost p n G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has exponent $p^e$",
+      "id": "exponent",
+      "lean_fragment": "Monoid.exponent A = p ^ e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the normal closure of $A$ in $G$",
+      "id": "closure",
+      "lean_fragment": "Subgroup.normalClosure ((P : Subgroup G).subtype '' (A : Set P))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$e$-bounded",
+      "id": "bound",
+      "lean_fragment": "∀ e : ℕ, ∃ b : ℕ, ∀ p : ℕ, p.Prime → closureBound p e b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p$-length",
+      "id": "length",
+      "lean_fragment": "pLengthAtMost p b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d5a4cf0438363a9ee159bd355a0b119dc81ab6cd",
+  "reading": {
+    "en": {
+      "contribution": "This asks for a single bound across all primes at each fixed exponent parameter. Separate bounds for individual primes may grow without limit as the prime varies.",
+      "credit": "E. I. Khukhro posed both forms of this question in the Kourovka Notebook. González-Sánchez and Spagnuolo recall the Hall–Higman bound in terms of the exponent of the whole Sylow subgroup. Moravec's Theorem 1.2 uses its powerful class.",
+      "motivation": "Can the same bound work for every prime once the exponent parameter is fixed?",
+      "statement": "For each integer $e\\ge 0$, is there an integer $b\\ge 0$ that works for every prime $p$ in the following assertion? Whenever $G$ is a finite $p$-soluble group, $P$ is a Sylow $p$-subgroup of $G$ and $A\\trianglelefteq P$ has exponent $p^e$, the normal closure of $A$ in $G$ has $p$-length at most $b$.",
+      "title": "Can the bound on the p-length of the normal closure be independent of the prime?"
+    },
+    "zh": {
+      "contribution": "这一问要求固定指数参数后对所有素数给出统一上界。分别对每个素数给出的界可能随素数增大而无界。",
+      "credit": "E. I. Khukhro 在《考罗夫卡笔记》中提出了这两问。González-Sánchez 和 Spagnuolo 回顾了 Hall 与 Higman 用整个西洛子群的幂指数给出的界。Moravec 的定理 1.2 用的是整个西洛子群的 powerful class。",
+      "motivation": "固定指数参数后，能否找到对每个素数都适用的上界？",
+      "statement": "对每个整数 $e\\ge 0$，是否存在一个对所有素数 $p$ 都适用的非负整数上界 $b$，使下述结论成立？若 $G$ 是有限 $p$ 可解群，$P$ 是 $G$ 的西洛 $p$ 子群，$A\\trianglelefteq P$ 且 $A$ 的幂指数为 $p^e$，则 $A$ 在 $G$ 中的正规闭包的 $p$ 长度至多为 $b$。",
+      "title": "正规闭包的 p 长度能否只用 e 控制，且上界与素数无关？"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-085740-8B1D-UniformPLengthOfNormalClosure",
+  "review_scope": {
+    "boundary_cases": "A trivial subgroup has exponent one. Its normal closure has length zero, witnessed by an empty series. For a nontrivial p-group a single step to the identity gives length at most one. The prime two is included.",
+    "correspondence": {
+      "conclusion": "For each integer $e\\ge 0$, is there an integer $b\\ge 0$ that works for every prime $p$ in the following assertion? Whenever $G$ is a finite $p$-soluble group, $P$ is a Sylow $p$-subgroup of $G$ and $A\\trianglelefteq P$ has exponent $p^e$, the normal closure of $A$ in $G$ has $p$-length at most $b$.",
+      "correspondence": "Existence of any such series expresses p-solubility. Existence of one with at most b counted steps is equivalent to an upper bound b on the minimum. The image of A under the inclusion of P in G is used to form the normal closure in G. The exponent is measured on A.",
+      "definitions": "The series runs strictly down from the full group to the identity. Each next subgroup is normal in its predecessor. Its relative index is the factor order. A factor has order prime to p or a power of p. Divisibility by p counts precisely the nontrivial p-group factors.",
+      "hypotheses": "A finite group is $p$-soluble if it has a subnormal series whose factors have order a power of $p$ or coprime to $p$. Its $p$-length is the least number of nontrivial $p$-group factors in such a series. The exponent of $A$ is exactly $p^e$. Normality is required in the Sylow subgroup.",
+      "reviewer": "site-review-R4RK1PJ5QUm4NZmo-ceCZ2MG8tKwcP3w7O-E2G9A4IU",
+      "scope": "The bound is chosen before the prime and before the group. The prime is unrestricted.",
+      "source_statement": "Is it true that if a normal subgroup $A$ of a Sylow $p$-subgroup of a $p$-soluble finite group $G$ has exponent $p^e$, then the normal closure of $A$ in $G$ has $(p,e)$-bounded (or even $e$-bounded) $p$-length?"
+    },
+    "dependencies": "Mathlib Sylow subgroups, normality, subgroup index, normal closure, finite sets and monoid exponent.",
+    "domains": "Finite p-soluble groups, primes, nonnegative exponent parameters, all Sylow p-subgroups and their normal subgroups.",
+    "nonvacuity": "For any prime and positive exponent parameter, take G cyclic of order p to that power and take P and A equal to G. For exponent parameter zero take A trivial.",
+    "preparer": "site-publication-d5a4cf0438363a9ee159bd355a0b119dc81ab6cd",
+    "reviewer": "site-review-R4RK1PJ5QUm4NZmo-ceCZ2MG8tKwcP3w7O-E2G9A4IU",
+    "source_sha256": "a37e1ee0a76ba995f2a6e6d111a2012de53469683e7498d70f1d1be931679eb5",
+    "target_digest": "39c298fc19d488fa495056f0ec6582e0007050078cbf760f09721c93be04b9b8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "E. I. Khukhro"
+    ],
+    "locator": "Kourovka Notebook Problem 21.64, line 1, statement.text, version 1, parenthetical bound in e alone",
+    "path": "README.md",
+    "prior_credit": "E. I. Khukhro posed both forms of this question in the Kourovka Notebook. González-Sánchez and Spagnuolo recall the Hall–Higman bound in terms of the exponent of the whole Sylow subgroup. Moravec's Theorem 1.2 uses its powerful class.",
+    "revision": "d5a4cf0438363a9ee159bd355a0b119dc81ab6cd",
+    "sha256": "a37e1ee0a76ba995f2a6e6d111a2012de53469683e7498d70f1d1be931679eb5"
+  },
+  "source_digest": "a37e1ee0a76ba995f2a6e6d111a2012de53469683e7498d70f1d1be931679eb5",
+  "sources": {
+    "README.md": {
+      "sha256": "a37e1ee0a76ba995f2a6e6d111a2012de53469683e7498d70f1d1be931679eb5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.Sylow\nimport Mathlib.GroupTheory.Exponent\nimport Mathlib.GroupTheory.Index\n\ndef pLengthAtMost (p b : ℕ) (H : Type) [Group H] : Prop :=\n  ∃ (n : ℕ) (N : ℕ → Subgroup H), N 0 = ⊤ ∧ N n = ⊥ ∧\n    (∀ i < n, N (i + 1) < N i ∧ ((N (i + 1)).subgroupOf (N i)).Normal ∧\n      (Nat.Coprime ((N (i + 1)).relIndex (N i)) p ∨\n       ∃ j : ℕ, (N (i + 1)).relIndex (N i) = p ^ j)) ∧\n    ((Finset.range n).filter fun i => p ∣ (N (i + 1)).relIndex (N i)).card ≤ b\n\ndef closureBound (p e b : ℕ) : Prop :=\n  ∀ (G : Type) [Group G] [Finite G], (∃ n, pLengthAtMost p n G) →\n    ∀ (P : Sylow p G) (A : Subgroup P), A.Normal →\n      Monoid.exponent A = p ^ e →\n      pLengthAtMost p b (Subgroup.normalClosure ((P : Subgroup G).subtype '' (A : Set P)))\n\ndef wishpool_target_prop : Prop :=\n  ∀ e : ℕ, ∃ b : ℕ, ∀ p : ℕ, p.Prime → closureBound p e b",
+    "state": "preparing",
+    "target_digest": "39c298fc19d488fa495056f0ec6582e0007050078cbf760f09721c93be04b9b8"
+  },
+  "target_id": "proposition"
+}
