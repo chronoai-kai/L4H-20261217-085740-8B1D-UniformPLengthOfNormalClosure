@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-085740-8B1D-UniformPLengthOfNormalClosure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "39c298fc19d488fa495056f0ec6582e0007050078cbf760f09721c93be04b9b8",
+      "source": {
+        "revision": "d5a4cf0438363a9ee159bd355a0b119dc81ab6cd",
+        "path": "README.md",
+        "sha256": "a37e1ee0a76ba995f2a6e6d111a2012de53469683e7498d70f1d1be931679eb5",
+        "authors": [
+          "E. I. Khukhro"
+        ],
+        "locator": "Kourovka Notebook Problem 21.64, line 1, statement.text, version 1, parenthetical bound in e alone",
+        "prior_credit": "E. I. Khukhro posed both forms of this question in the Kourovka Notebook. González-Sánchez and Spagnuolo recall the Hall–Higman bound in terms of the exponent of the whole Sylow subgroup. Moravec's Theorem 1.2 uses its powerful class."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $e\\ge 0$, is there an integer $b\\ge 0$ that works for every prime $p$ in the following assertion? Whenever $G$ is a finite $p$-soluble group, $P$ is a Sylow $p$-subgroup of $G$ and $A\\trianglelefteq P$ has exponent $p^e$, the normal closure of $A$ in $G$ has $p$-length at most $b$.",
+          "title": "Can the bound on the p-length of the normal closure be independent of the prime?",
+          "value": "This asks for a single bound across all primes at each fixed exponent parameter. Separate bounds for individual primes may grow without limit as the prime varies."
+        },
+        "zh": {
+          "statement": "对每个整数 $e\\ge 0$，是否存在一个对所有素数 $p$ 都适用的非负整数上界 $b$，使下述结论成立？若 $G$ 是有限 $p$ 可解群，$P$ 是 $G$ 的西洛 $p$ 子群，$A\\trianglelefteq P$ 且 $A$ 的幂指数为 $p^e$，则 $A$ 在 $G$ 中的正规闭包的 $p$ 长度至多为 $b$。",
+          "title": "正规闭包的 p 长度能否只用 e 控制，且上界与素数无关？",
+          "value": "这一问要求固定指数参数后对所有素数给出统一上界。分别对每个素数给出的界可能随素数增大而无界。"
+        }
+      }
+    }
+  }
 }
