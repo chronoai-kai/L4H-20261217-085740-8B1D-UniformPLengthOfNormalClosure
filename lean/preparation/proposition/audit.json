@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "允许取西洛子群自身，它在自身内部正规。",
+      "clause": "normal",
+      "conclusion": "这项限制确定随后取正规闭包的对象。",
+      "definitions": "子群类型以西洛子群作环境，因此正规性只在其中检验。",
+      "dependencies": "西洛子群的群结构由其作为子群的结构给出。",
+      "hypotheses": "原题没有要求该子群在整个环境群内正规。",
+      "nonvacuity": "平凡子群总能作为西洛子群中的正规子群。",
+      "quantifiers": "选定环境群后遍历每个西洛子群及其所有正规子群。",
+      "scope_and_credit": "要求全群内正规会把正规闭包问题变成特例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "平凡群取零步列，首尾子群本来就相同。",
+      "clause": "ambient",
+      "conclusion": "存在某个长度上界等价于存在这样的有限列。",
+      "definitions": "每一步在前一项内正规，因子阶用相对指数表示。",
+      "dependencies": "有限性保证相对指数代表实际陪集个数。",
+      "hypotheses": "因子阶须与给定素数互素或为该素数的幂。",
+      "nonvacuity": "素数阶循环群到平凡群的一步列满足定义。",
+      "quantifiers": "对每个有限群要求存在一条满足因子条件的次正规列。",
+      "scope_and_credit": "这里不要求全群可解，互素阶因子本身无需可解。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "参数为零时幂指数为一，所以子群必平凡。",
+      "clause": "exponent",
+      "conclusion": "此条件仅作用于被取闭包的子群本身。",
+      "definitions": "群的幂指数是所有元素阶的最小公倍数。",
+      "dependencies": "有限群的幂指数定义与最小正公共幂一致。",
+      "hypotheses": "用等式要求幂指数恰为指定的素数幂。",
+      "nonvacuity": "素数幂阶循环群取自身可实现每个参数。",
+      "quantifiers": "取定非负整数参数后再检验所选子群的幂指数。",
+      "scope_and_credit": "不能把整个西洛子群的幂指数视为此处的参数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "平凡子群的闭包仍平凡，长度为零。",
+      "clause": "closure",
+      "conclusion": "需要控制的是闭包作为群的长度。",
+      "definitions": "先沿西洛子群的包含映射取像，再在全群取正规闭包。",
+      "dependencies": "正规闭包由包含给定像集的全部正规子群取交得到。",
+      "hypotheses": "包含映射的陪域保证允许全群共轭。",
+      "nonvacuity": "环境群为素数阶且子群取全群时闭包非平凡。",
+      "quantifiers": "在给定环境群和子群后唯一确定被估计的群。",
+      "scope_and_credit": "只在西洛子群内取闭包会遗漏外部共轭元。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当参数为零时所有素数均可取零界。",
+      "clause": "bound",
+      "conclusion": "所有合格的群与素数共用一个上界。",
+      "definitions": "统一界是一个只允许依赖指数参数的自然数。",
+      "dependencies": "全称量词放在存在量词内部保证跨素数统一。",
+      "hypotheses": "素数条件位于选界之后，故该界不可随素数变化。",
+      "nonvacuity": "参数为一时各素数阶循环群都要求至少一步。",
+      "quantifiers": "先给指数参数，再选对所有素数有效的界。",
+      "scope_and_credit": "括号中的加强问法蕴含原问但要求更多。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零步列没有被计入的因子，适用于平凡闭包。",
+      "clause": "length",
+      "conclusion": "存在一条计数不超界的列等价于最小计数不超界。",
+      "definitions": "严格下降保证每个相对指数都大于一。",
+      "dependencies": "有限区间上的筛选基数精确计数合格的因子。",
+      "hypotheses": "合法因子中只有非平凡素数幂阶因子的阶可被该素数整除。",
+      "nonvacuity": "非平凡有限素数幂阶群可用一步列得到长度一。",
+      "quantifiers": "允许闭包各自选择次正规列，但计数不得超过给定界。",
+      "scope_and_credit": "计数仅限指定素数的群因子，列的总步数可以更大。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6c0ca36950e9dd4d9795049fa70e56a5da69e384fb69d50c98a8156264920f36",
+  "repository": "lean4human/L4H-20261217-085740-8B1D-UniformPLengthOfNormalClosure",
+  "reviewer_operation": "site-review-R4RK1PJ5QUm4NZmo-ceCZ2MG8tKwcP3w7O-E2G9A4IU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定指数参数后要求对所有素数统一。对每个有限群用次正规列刻画可解性，在西洛子群内要求正规及精确幂指数。包含映射把子群送入全群后再取正规闭包。严格次正规列排除了平凡因子，筛选计数给出所需长度上界。",
+  "source_digest": "a37e1ee0a76ba995f2a6e6d111a2012de53469683e7498d70f1d1be931679eb5",
+  "target_id": "proposition"
+}
