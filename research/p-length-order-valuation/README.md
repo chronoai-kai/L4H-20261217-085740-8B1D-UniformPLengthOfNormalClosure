@@ -33,3 +33,11 @@ after building the frozen target.
 ~~~sh
 lean --trust=0 -DwarningAsError=true HallComplement.lean
 ~~~
+
+## Short Jordan chains and the cyclic norm
+
+Lean verifies the cyclic norm identity in characteristic $p$ for an operator and a prime-power exponent $n$. The polynomial identity follows by multiplying by $X-1$ and applying the characteristic-$p$ power law. Evaluation gives the identity in an arbitrary algebra over the coefficient field.
+
+For a chain of length $s<n=p d$, taking strides of length $d$ leaves a nonempty chain of length less than $p$. If $s\le d$, the last index supplies a singleton. If $d<s<n$, the residue $d-1$ supplies exactly $\lfloor s/dfloor$ indices. Lean also checks the final dimension inequality given the short-block count. These facts formalize parts of equation (4) in AlyciaBHZ’s argument. The representation-theoretic comparison with the permutation on the symplectic space and the uniform bound remain outside this formalization. [Proposed argument, equation (4)](https://github.com/lean4human/L4H-20261217-085740-8B1D-UniformPLengthOfNormalClosure/issues/2#issuecomment-7877273821)
+
+Lean 4.35.0 checked `ShortJordanChains.lean` with the frozen target, pinned Mathlib, trust level zero and warnings treated as errors.
